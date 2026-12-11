@@ -458,6 +458,39 @@
   .programas button[aria-selected="true"] { background: #000; color: #fff; }
   .programas .flecha { top: calc(100% + 22px); border: 0; border-radius: 999px; padding: 9px 18px; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.28); }
   .programas .flecha::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: #fff; border-radius: 2px; transform: translateX(-50%) rotate(45deg); }
+  /* ---------- Opiniones ---------- */
+  .opiniones { columns: 2; column-gap: 16px; margin-top: 36px; }
+  .opiniones blockquote { break-inside: avoid; margin: 0 0 16px; padding: 24px; border: 1px solid #000; border-radius: 18px; }
+  .opiniones blockquote p { font-size: 19px; line-height: 1.45; }
+  .opiniones blockquote footer { margin: 14px 0 0; padding: 0; border: 0; font-size: 14px; color: #555; }
+  .opiniones { columns: 3; }
+  .opiniones blockquote img { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .opiniones { columns: 2; } }
+  @media (max-width: 760px) { .opiniones { columns: 1; } }
+  .contadores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .contadores figure { margin: 0; border: 1px solid #000; border-radius: 18px; overflow: hidden; }
+  .contadores figure div { height: 130px; display: flex; align-items: center; justify-content: center; background: #000; padding: 16px; }
+  .contadores img { display: block; height: 76px; width: auto; max-width: 100%; object-fit: contain; border-radius: 8px; }
+  .contadores figcaption { padding: 20px 24px; font-size: 17px; line-height: 1.45; }
+  .captura { margin: 16px 0 0; border: 1px solid #000; border-radius: 18px; overflow: hidden; }
+  .captura img { display: block; width: 100%; height: auto; }
+  .captura figcaption { padding: 24px; }
+  .captura figcaption p { font-size: 19px; line-height: 1.45; }
+  .captura figcaption span { display: block; margin-top: 12px; font-size: 14px; color: #555; }
+  .captura + .opiniones { margin-top: 16px; }
+  @media (max-width: 760px) { .contadores { grid-template-columns: 1fr; } }
+  /* la página ya acomoda las figure en dos columnas: acá van una cosa abajo de la otra */
+  #opiniones figure { display: block; padding: 0; text-align: left; }
+  #opiniones figure > * { order: 0; width: auto; max-width: none; margin: 0; }
+  #opiniones .contadores figure div { display: flex; }
+  #opiniones .contadores img { height: 76px; width: auto; max-width: 100%; margin: 0; border: 0; box-shadow: none; }
+  #opiniones .captura { margin-top: 16px; }
+  #opiniones .captura img { width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
+  #opiniones .captura figcaption { padding: 24px; }
+  #opiniones .contadores figcaption { padding: 20px 24px; }
+  #opiniones figure, #opiniones img { transform: none !important; animation: none !important; }
+  .aclaracion { font-size: 14px; color: #555; margin-top: 4px; }
+  @media (max-width: 760px) { .opiniones { columns: 1; } }
 </style>
 </head>
 <body>
@@ -498,6 +531,15 @@
   
 </header>
 </div>
+
+<section class="ancho" id="opiniones">
+  <h2>Más de 100 PCs optimizadas.</h2>
+  <p class="bajada">Lo que me escribieron por Discord los que usaron mis optimizaciones anteriores.</p>
+  <div class="contadores"><figure><div><img src="fps-824.jpg" alt="Contador marcando 824 FPS"></div><figcaption>“buena app para ser free le subio corte 130 fps muy crack hermanoo”</figcaption></figure><figure><div><img src="fps-712.jpg" alt="Contador marcando 712 FPS"></div><figcaption>“me iba 400-500 mirando al cielo, me subio mucho los fps”</figcaption></figure><figure><div><img src="fps-631.jpg" alt="Contador marcando 631 FPS"></div><figcaption>“este es en mi pc ya la tenia bastante opti pero me ayudo me subio corte 90/100”</figcaption></figure><figure><div><img src="fps-501.jpg" alt="Contador marcando 501 FPS"></div><figcaption>“prime de app, active cosas basicas y subio 100fps aprox y mas estabilidad, hasta me bajo el ping 10/10”</figcaption></figure></div>
+  <figure class="captura"><img src="fps-fortnite.jpg" alt="Fortnite marcando 238 FPS"><figcaption><p>“pase de jugar a 240 con bajones de 150 ah jugar a mas de 200 fps estable sin delay. la recomiendo 10/10”</p><span>Ryzen 7 5700G, RTX 3050 6 GB</span></figcaption></figure>
+  <div class="opiniones"><blockquote><p>“Pase de jugar a 110-120 fps inestables a jugar a +200, y el delay ni se nota, 100% recomendado”</p></blockquote><blockquote><p>“De 70-80 a 150-160 fps”</p></blockquote><blockquote><p>“pase de jugar a 300 a jugar a 400-450 y sin delay.”</p><footer>Ryzen 7 5700X, RTX 4060, 16 GB</footer></blockquote><blockquote><p>“pase de jugar con la 1920 de 60 o 75 a 130 en creativo sin placa de video”</p></blockquote><blockquote><p>“10 de 10 de 240 inestables en creativo a casi 340”</p></blockquote><blockquote><p>“antes fornite: 240 con caidas a 120. ahora: 280 estables”</p><footer>Ryzen 5600X, RX 7600, 32 GB</footer></blockquote><blockquote><p>“Antes iba a 100-120 y ahora tira 160-200 estables”</p></blockquote><blockquote><p>“10/10 me estabilizó los fps, y sentí menos input lag muy recomendable”</p></blockquote></div>
+  <p class="aclaracion">Mensajes reales, sin nombres. Cuánto mejora depende de cada PC y de cada juego.</p>
+</section>
 
 
 <section class="ancho" id="areas">
