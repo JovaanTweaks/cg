@@ -442,6 +442,14 @@
   .caja li b { font-weight: 700; }
   .aviso-discord { font-size: 14px; margin-top: 6px; }
   .aviso-discord:empty { display: none; }
+  /* ---------- Flecha que señala las apps ---------- */
+  .programas { position: relative; }
+  .programas .flecha { position: absolute; top: calc(100% + 20px); left: 50%; width: max-content; pointer-events: none;
+    background: #fff; color: #000; border: 2px solid #000; padding: 8px 16px; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.3;
+    animation: senalar 1.8s ease-in-out infinite !important; transform: translateX(-50%); transition: opacity .2s; }
+  .programas .flecha span { display: block; font-size: 30px; line-height: 1; }
+  .programas .flecha.chau { opacity: 0; visibility: hidden; }
+  @keyframes senalar { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -9px); } }
 </style>
 </head>
 <body>
@@ -453,6 +461,7 @@
       <button role="tab" data-p="tweaks" aria-selected="true">Tweaks</button>
       <button role="tab" data-p="vault" aria-selected="false">Vault</button>
       <button role="tab" data-p="multistream" aria-selected="false">Multistream</button>
+      <p class="flecha" id="flecha"><span aria-hidden="true">↑</span>Estas son las apps disponibles</p>
     </div>
     <a class="boton chico" href="#precio" id="comprar-arriba">Comprar</a>
   </div>
@@ -761,6 +770,13 @@
     filtros.find(f => f.dataset.f === a.dataset.ir).click();
     document.getElementById('ajustes').scrollIntoView();
   }));
+
+  // La flecha se va al bajar o al elegir una app
+  const flecha = document.getElementById('flecha');
+  let yaEligio = false;
+  const verFlecha = () => flecha.classList.toggle('chau', yaEligio || scrollY > 60);
+  addEventListener('scroll', verFlecha, { passive: true });
+  document.querySelectorAll('.programas button').forEach(b => b.addEventListener('click', () => { yaEligio = true; verFlecha(); }));
 
   // Cambiar de programa
   const programas = [...document.querySelectorAll('.programas button')];
